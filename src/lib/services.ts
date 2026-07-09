@@ -15,7 +15,7 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: 'frozen-shoulder',
-    title: 'Frozen Shoulder Treatment',
+    title: 'Frozen Shoulder.',
     tagline: 'Restore Full Shoulder Mobility',
     descriptionShort: 'Specialized mobilization and therapeutic exercises to restore full shoulder range of motion and eliminate chronic stiffness.',
     image: '/images/frozen-shoulder.jpg',
@@ -38,7 +38,7 @@ export const services: Service[] = [
   },
   {
     slug: 'back-pain',
-    title: 'Back Pain Treatment',
+    title: 'Back Pain.',
     tagline: 'Evidence-Based Spinal Therapy',
     descriptionShort: 'Evidence-based spinal therapy combining manual therapy, postural correction, and targeted strengthening programs.',
     image: '/images/back-pain.jpg',
@@ -61,7 +61,7 @@ export const services: Service[] = [
   },
   {
     slug: 'neck-pain',
-    title: 'Neck Pain Treatment',
+    title: 'Neck Pain.',
     tagline: 'Advanced Cervical Spine Therapy',
     descriptionShort: 'Advanced cervical spine therapy addressing disc problems, muscle tension, and postural imbalances causing neck pain.',
     image: '/images/neck-pain.jpg',
@@ -84,7 +84,7 @@ export const services: Service[] = [
   },
   {
     slug: 'sports-injury',
-    title: 'Sports Injury Rehabilitation',
+    title: 'Sports Injury.',
     tagline: 'Return to Peak Performance',
     descriptionShort: 'High-performance recovery programs for athletes with ACL injuries, muscle tears, and sport-specific rehabilitation needs.',
     image: '/images/sports-rehab.jpg',
@@ -107,7 +107,7 @@ export const services: Service[] = [
   },
   {
     slug: 'post-surgery',
-    title: 'Post-Surgery Rehabilitation',
+    title: 'Post-Surgery.',
     tagline: 'Structured Recovery Protocols',
     descriptionShort: 'Structured recovery protocols following joint replacements, spinal surgeries, and other orthopaedic procedures.',
     image: '/images/post-surgery.jpg',
@@ -130,7 +130,7 @@ export const services: Service[] = [
   },
   {
     slug: 'arthritis',
-    title: 'Arthritis Management',
+    title: 'Arthritis.',
     tagline: 'Maintain an Active Lifestyle',
     descriptionShort: 'Pain management and functional rehabilitation for rheumatoid and osteoarthritis patients to maintain an active lifestyle.',
     image: '/images/arthritis-care.jpg',
@@ -153,7 +153,7 @@ export const services: Service[] = [
   },
   {
     slug: 'stroke-rehab',
-    title: 'Stroke Rehabilitation',
+    title: 'Stroke.',
     tagline: 'Rebuild Movement & Independence',
     descriptionShort: 'Neurological rehabilitation programs focusing on motor function recovery, balance, and return to independence post-stroke.',
     image: '/images/stroke-rehab.jpg',
@@ -176,7 +176,7 @@ export const services: Service[] = [
   },
   {
     slug: 'parkinsons',
-    title: "Parkinson's Disease Rehab",
+    title: "Parkinson's Disease.",
     tagline: 'Move Better, Live Better',
     descriptionShort: "LSVT BIG and specialized physiotherapy to improve movement, reduce rigidity, and enhance quality of life for Parkinson's patients.",
     image: '/images/parkinsons-therapy.jpg',

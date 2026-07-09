@@ -1,5 +1,6 @@
 import { ReactLenis } from 'lenis/react';
 import { Router, Route } from './lib/router';
+import { useIsTouchDevice } from './lib/useIsTouchDevice';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Services from './components/Services';
@@ -16,8 +17,9 @@ import BookAppointment from './pages/BookAppointment';
 import ServicePage from './pages/ServicePage';
 
 function HomePage() {
-  return (
-    <ReactLenis root options={{ lerp: 0.08, duration: 1.4, smoothWheel: true }}>
+  const isTouchDevice = useIsTouchDevice();
+  const page = (
+    <>
       <ScrollProgress />
       <CustomCursor />
       <Navbar />
@@ -32,6 +34,18 @@ function HomePage() {
       </main>
       <Footer />
       <WhatsAppButton />
+    </>
+  );
+
+  if (isTouchDevice === null) {
+    return page;
+  }
+
+  return isTouchDevice ? (
+    page
+  ) : (
+    <ReactLenis root options={{ lerp: 0.08, duration: 1.4, smoothWheel: true }}>
+      {page}
     </ReactLenis>
   );
 }

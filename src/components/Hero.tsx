@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { useNavigate } from '../lib/router';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ChevronRight, Users, Star, Award, Stethoscope } from 'lucide-react';
+import { useIsTouchDevice } from '../lib/useIsTouchDevice';
 
 const stats = [
   { value: '5000+', label: 'Patients Treated', icon: Users },
@@ -35,6 +36,7 @@ const item = {
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const isTouchDevice = useIsTouchDevice();
   const yBg = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
   const opacityBg = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
@@ -54,32 +56,35 @@ export default function Hero() {
   return (
     <section id="home" ref={ref} className="relative min-h-screen flex items-center bg-hero-pattern overflow-hidden">
       {/* Background elements */}
-      <motion.div style={{ y: yBg, opacity: opacityBg }} className="absolute inset-0 pointer-events-none">
+      <motion.div style={isTouchDevice ? { opacity: 1 } : { y: yBg, opacity: opacityBg }} className="absolute inset-0 pointer-events-none">
         {/* Soft purple glow */}
         <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-purple/5 blur-3xl" />
         <div className="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] rounded-full bg-purple/4 blur-3xl" />
 
-        {/* Floating circles */}
-        <motion.div
-          animate={{ y: [-15, 15, -15] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-24 right-[15%] w-16 h-16 rounded-full border-2 border-purple/15"
-        />
-        <motion.div
-          animate={{ y: [10, -10, 10] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-          className="absolute top-1/3 left-[8%] w-8 h-8 rounded-full bg-purple/8"
-        />
-        <motion.div
-          animate={{ y: [-8, 8, -8] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-          className="absolute bottom-32 right-[25%] w-12 h-12 rounded-full border border-purple/10"
-        />
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-          className="absolute top-1/2 right-[5%] w-24 h-24 rounded-full border border-dashed border-purple/10"
-        />
+        {!isTouchDevice && (
+          <>
+            <motion.div
+              animate={{ y: [-15, 15, -15] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute top-24 right-[15%] w-16 h-16 rounded-full border-2 border-purple/15"
+            />
+            <motion.div
+              animate={{ y: [10, -10, 10] }}
+              transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+              className="absolute top-1/3 left-[8%] w-8 h-8 rounded-full bg-purple/8"
+            />
+            <motion.div
+              animate={{ y: [-8, 8, -8] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+              className="absolute bottom-32 right-[25%] w-12 h-12 rounded-full border border-purple/10"
+            />
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+              className="absolute top-1/2 right-[5%] w-24 h-24 rounded-full border border-dashed border-purple/10"
+            />
+          </>
+        )}
 
         {/* Subtle grid */}
         <div

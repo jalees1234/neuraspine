@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate, useParams } from '../lib/router';
 import { motion } from 'framer-motion';
+import { useIsTouchDevice } from '../lib/useIsTouchDevice';
 import {
   ArrowLeft, Clock, Calendar, CheckCircle2, Activity,
   HeartPulse, Target, Sparkles, Phone, ArrowRight
@@ -21,6 +22,7 @@ export default function ServicePage() {
   const navigate = useNavigate();
   const { slug } = useParams<{ slug: string }>();
   const service = getServiceBySlug(slug || '');
+  const isTouchDevice = useIsTouchDevice();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -51,12 +53,13 @@ export default function ServicePage() {
   return (
     <div className="min-h-screen bg-brand-bg">
       {/* Hero */}
-      <section className="relative min-h-[70vh] flex items-center overflow-hidden">
+      <section className="relative min-h-[55vh] sm:min-h-[70vh] flex items-center overflow-hidden">
+        <div className="absolute inset-0 z-0 bg-charcoal" />
         <div className="absolute inset-0 z-0">
           <img
             src={service.image}
             alt={service.title}
-            className="w-full h-full object-cover"
+            className={`w-full h-full object-center ${isTouchDevice ? 'object-contain' : 'object-cover'}`}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-charcoal/95 via-charcoal/80 to-charcoal/60" />
         </div>
