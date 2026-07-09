@@ -46,19 +46,22 @@ export default function WhatsAppButton() {
           style={{ background: '#25D366' }} 
         > 
           {/* Smooth, infinite single pulse ring */} 
-          <motion.div 
-            animate={{ 
-              scale: [1, 1.6], 
-              opacity: [0.6, 0] 
-            }} 
-            transition={{ 
-              duration: 2, 
-              repeat: Infinity, 
-              ease: "linear" 
-            }} 
-            className="absolute inset-0 rounded-full" 
-            style={{ background: '#25D366', zIndex: -1 }} 
-          /> 
+<motion.div 
+  animate={{ 
+    // 1. Starts normal size -> 2. Expands -> 3. Expands fully invisible
+    scale: [1, 1.4, 1.6], 
+    // 1. Semi-visible -> 2. Completely fades out early -> 3. Stays invisible at the end
+    opacity: [0.6, 0, 0] 
+  }} 
+  transition={{ 
+    duration: 2, 
+    repeat: Infinity, 
+    ease: "linear" 
+  }} 
+  className="absolute inset-0 rounded-full" 
+  style={{ background: '#25D366', zIndex: -1 }} 
+/>
+
 
           {/* WhatsApp icon */} 
           <svg width="28" height="28" viewBox="0 0 24 24" fill="white" className="z-10"> 
