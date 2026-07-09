@@ -1,28 +1,17 @@
 import { useEffect } from 'react';
 import { useNavigate, useParams } from '../lib/router';
 import { motion } from 'framer-motion';
-import { useIsTouchDevice } from '../lib/useIsTouchDevice';
 import {
   ArrowLeft, Clock, Calendar, CheckCircle2, Activity,
   HeartPulse, Target, Sparkles, Phone, ArrowRight
 } from 'lucide-react';
 import { getServiceBySlug, services } from '../lib/services';
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
-};
-
-const staggerContainer = {
-  animate: { transition: { staggerChildren: 0.1 } },
-};
-
 export default function ServicePage() {
   const navigate = useNavigate();
   const { slug } = useParams<{ slug: string }>();
   const service = getServiceBySlug(slug || '');
-  const isTouchDevice = useIsTouchDevice();
+  //const isTouchDevice = useIsTouchDevice();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -48,127 +37,138 @@ export default function ServicePage() {
 
   const otherServices = services.filter((s) => s.slug !== slug).slice(0, 3);
 
-  const currentSlug = slug || '';
-
   return (
     <div className="min-h-screen bg-brand-bg">
-      {/* Hero */}
-      <section className="relative min-h-[55vh] sm:min-h-[70vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-charcoal" />
-        <div className="absolute inset-0 z-0">
-          <img
-            src={service.image}
-            alt={service.title}
-            className={`w-full h-full object-center ${isTouchDevice ? 'object-contain' : 'object-cover'}`}
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-charcoal/95 via-charcoal/80 to-charcoal/60" />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 relative z-10">
-          <motion.button
-            onClick={() => navigate('/')}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4 }}
-            className="flex items-center gap-2 text-white/60 hover:text-white font-inter text-sm transition-colors duration-300 mb-8"
-          >
-            <ArrowLeft size={16} />
-            Back to Services
-          </motion.button>
-
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-          >
-            <div className="inline-flex items-center gap-2 bg-purple/20 backdrop-blur-sm text-purple-300 text-sm font-poppins font-semibold px-4 py-2 rounded-full mb-6">
-              <Activity size={14} />
-              {service.tag}
-            </div>
-
-            <h1 className="font-poppins font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white mb-4 leading-tight">
-              {service.title}
-            </h1>
-            <p className="font-poppins text-xl sm:text-2xl text-purple-200 mb-6">
-              {service.tagline}
-            </p>
-            <p className="font-inter text-white/70 text-lg max-w-2xl leading-relaxed">
-              {service.descriptionShort}
-            </p>
-
-            <div className="flex flex-wrap gap-4 mt-10">
-              <motion.button
-                onClick={() => navigate('/book?concern=' + encodeURIComponent(service.title.replace(' Treatment', '')))}
-                className="btn-primary text-base px-8 py-4 flex items-center gap-2"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Book a Consultation
-                <ArrowRight size={18} />
-              </motion.button>
-              <a
-                href="tel:+923238719323"
-                className="btn-outline border-white/30 text-white hover:bg-white hover:text-charcoal text-base px-6 py-4 flex items-center gap-2"
-              >
-                <Phone size={18} />
-                Call Now
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Highlights Strip */}
-      <section className="bg-charcoal py-6 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 left-1/4 w-64 h-64 rounded-full bg-purple/30 blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-48 h-48 rounded-full bg-purple/20 blur-3xl" />
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
-            className="flex flex-wrap justify-center gap-6 sm:gap-10"
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-          >
-            {service.highlights.map((h) => (
-              <motion.div
-                key={h}
-                variants={fadeInUp}
-                className="flex items-center gap-2 text-white/80"
-              >
-                <Sparkles size={16} className="text-purple" />
-                <span className="font-inter text-sm font-medium">{h}</span>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Treatment Details */}
-      <section className="py-20">
+      <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-3 gap-12">
-            {/* Main Content */}
-            <div className="lg:col-span-2">
+          <div className="grid gap-10 xl:grid-cols-[1.05fr_0.95fr] items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="relative rounded-[2rem] overflow-hidden bg-white shadow-[0_30px_90px_rgba(23,0,81,0.12)]"
+            >
+              <div className="relative overflow-hidden rounded-3xl">
+  <img
+    src={service.image}
+    alt={service.title}
+    className="w-full h-[220px] object-cover object-center sm:h-[480px]"
+  />
+  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+  
+  {/* Shrunk container: Changed left/right pins to max-w, reduced padding to p-4 */}
+  <div className="absolute left-4 bottom-4 max-w-[calc(100%-32px)] sm:max-w-xl rounded-2xl bg-white/90 border border-white shadow-md p-4 backdrop-blur-xl">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div className="text-[10px] uppercase tracking-[0.2em] text-purple font-semibold mb-1">
+          {service.tag}
+        </div>
+        {/* Reduced heading sizes from text-3xl to text-xl */}
+        <h2 className="font-poppins text-xl sm:text-2xl text-charcoal font-extrabold leading-tight">
+          {service.title}
+        </h2>
+        {/* Reduced paragraph margin and max width */}
+        <p className="font-inter text-xs text-brand-muted mt-1.5 max-w-sm">
+          {service.tagline}
+        </p>
+      </div>
+      {/* Scaled down the right side-badge slightly */}
+      <div className="hidden sm:block rounded-2xl bg-brand-bg/90 border border-brand-border px-3 py-2 text-xs text-brand-muted">
+        {service.duration}
+        <span className="block mt-1 text-brand-text font-semibold">{service.sessions}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="space-y-8"
+            >
+              <button
+                onClick={() => navigate('/')}
+                className="inline-flex items-center gap-2 text-purple font-medium hover:text-purple-800 transition-colors"
+              >
+                <ArrowLeft size={18} />
+                Back to Services
+              </button>
+
+              <div className="rounded-[2rem] bg-white border border-brand-border p-8 shadow-sm">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple/10 text-purple text-sm font-semibold uppercase tracking-[0.2em] mb-6">
+                  <Activity size={16} />
+                  {service.tag}
+                </div>
+
+                <h1 className="font-poppins font-extrabold text-4xl sm:text-5xl text-charcoal leading-tight">
+                  {service.title}
+                </h1>
+                <p className="font-poppins text-xl text-brand-muted mt-5">
+                  {service.tagline}
+                </p>
+                <p className="font-inter text-base text-brand-text leading-relaxed mt-6">
+                  {service.descriptionShort}
+                </p>
+
+                <div className="grid gap-4 mt-8 sm:grid-cols-2">
+                  {service.highlights.slice(0, 4).map((highlight) => (
+                    <div key={highlight} className="flex items-start gap-3 rounded-3xl border border-brand-border bg-brand-bg p-4">
+                      <Sparkles size={18} className="text-purple mt-1" />
+                      <p className="font-inter text-sm text-brand-text leading-relaxed">{highlight}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+                  <button
+                    onClick={() => navigate('/book?concern=' + encodeURIComponent(service.title.replace(' Treatment', '')))}
+                    className="btn-primary flex items-center justify-center gap-2 w-full sm:w-auto"
+                  >
+                    Book a Consultation
+                    <ArrowRight size={18} />
+                  </button>
+                  <a
+                    href="tel:+923238719323"
+                    className="btn-outline w-full sm:w-auto text-center flex items-center justify-center gap-2"
+                  >
+                    <Phone size={18} />
+                    Call Now
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      <section className="pb-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-[2fr_1fr]">
+            <div className="space-y-12">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
+                className="rounded-[2rem] bg-white border border-brand-border p-10 shadow-sm"
               >
-                <h2 className="font-poppins font-bold text-2xl text-charcoal mb-6 flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-xl bg-purple/10 flex items-center justify-center">
-                    <HeartPulse size={20} className="text-purple" />
+                <div className="flex items-center gap-3 mb-6">
+                  <span className="w-12 h-12 rounded-2xl bg-purple/10 flex items-center justify-center">
+                    <HeartPulse size={22} className="text-purple" />
                   </span>
-                  Our Treatment Approach
-                </h2>
-                <div className="prose prose-lg prose-brand">
-                  <p className="font-inter text-brand-text leading-relaxed text-base">
-                    {service.treatmentApproach}
-                  </p>
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.22em] text-brand-muted">Our Treatment Approach</p>
+                    <h2 className="font-poppins text-3xl text-charcoal font-bold mt-2">How we help you recover</h2>
+                  </div>
                 </div>
+                <p className="font-inter text-base leading-relaxed text-brand-text">
+                  {service.treatmentApproach}
+                </p>
               </motion.div>
 
               <motion.div
@@ -176,69 +176,55 @@ export default function ServicePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="mt-12"
+                className="grid gap-4 sm:grid-cols-2"
               >
-                <h2 className="font-poppins font-bold text-2xl text-charcoal mb-6 flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-xl bg-brand-success/10 flex items-center justify-center">
-                    <Target size={20} className="text-brand-success" />
-                  </span>
-                  Expected Benefits
-                </h2>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  {service.benefits.map((b) => (
-                    <motion.div
-                      key={b}
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4 }}
-                      className="flex items-start gap-3 bg-white rounded-xl p-4 border border-brand-border"
-                    >
-                      <CheckCircle2 size={20} className="text-brand-success flex-shrink-0 mt-0.5" />
-                      <span className="font-inter text-brand-text text-sm">{b}</span>
-                    </motion.div>
-                  ))}
-                </div>
+                {service.benefits.map((benefit) => (
+                  <div key={benefit} className="rounded-[2rem] bg-white border border-brand-border p-6 shadow-sm">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-11 h-11 rounded-2xl bg-brand-success/10 flex items-center justify-center">
+                        <CheckCircle2 size={22} className="text-brand-success" />
+                      </div>
+                      <h3 className="font-poppins text-lg text-charcoal font-semibold">Benefit</h3>
+                    </div>
+                    <p className="font-inter text-sm leading-relaxed text-brand-text">
+                      {benefit}
+                    </p>
+                  </div>
+                ))}
               </motion.div>
             </div>
 
-            {/* Sidebar */}
-            <div className="lg:col-span-1">
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="bg-white rounded-3xl shadow-lg border border-brand-border p-8 sticky top-24"
-              >
-                <h3 className="font-poppins font-bold text-lg text-charcoal mb-6">
-                  Session Details
-                </h3>
-
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="space-y-8"
+            >
+              <div className="rounded-[2rem] bg-white border border-brand-border p-8 shadow-sm sticky top-24">
+                <h3 className="font-poppins text-2xl text-charcoal font-bold mb-6">Session Details</h3>
                 <div className="space-y-5">
-                  <div className="flex items-center gap-4 p-4 bg-brand-bg rounded-xl">
-                    <div className="w-12 h-12 rounded-xl bg-purple/10 flex items-center justify-center flex-shrink-0">
-                      <Clock size={22} className="text-purple" />
+                  <div className="flex items-center gap-4 rounded-3xl border border-brand-border bg-brand-bg p-5">
+                    <div className="w-14 h-14 rounded-3xl bg-purple/10 flex items-center justify-center">
+                      <Clock size={24} className="text-purple" />
                     </div>
                     <div>
-                      <p className="font-inter text-xs text-brand-muted uppercase tracking-wider">Duration</p>
-                      <p className="font-poppins font-semibold text-charcoal">{service.duration}</p>
+                      <p className="text-xs uppercase tracking-[0.24em] text-brand-muted">Duration</p>
+                      <p className="font-poppins font-semibold text-charcoal mt-1">{service.duration}</p>
                     </div>
                   </div>
-
-                  <div className="flex items-center gap-4 p-4 bg-brand-bg rounded-xl">
-                    <div className="w-12 h-12 rounded-xl bg-purple/10 flex items-center justify-center flex-shrink-0">
-                      <Calendar size={22} className="text-purple" />
+                  <div className="flex items-center gap-4 rounded-3xl border border-brand-border bg-brand-bg p-5">
+                    <div className="w-14 h-14 rounded-3xl bg-purple/10 flex items-center justify-center">
+                      <Calendar size={24} className="text-purple" />
                     </div>
                     <div>
-                      <p className="font-inter text-xs text-brand-muted uppercase tracking-wider">Recommended</p>
-                      <p className="font-poppins font-semibold text-charcoal">{service.sessions}</p>
+                      <p className="text-xs uppercase tracking-[0.24em] text-brand-muted">Recommended</p>
+                      <p className="font-poppins font-semibold text-charcoal mt-1">{service.sessions}</p>
                     </div>
                   </div>
                 </div>
-
                 <div className="mt-8 pt-6 border-t border-brand-border">
-                  <p className="font-inter text-brand-muted text-sm mb-4">
+                  <p className="font-inter text-sm text-brand-muted mb-4">
                     Ready to start your recovery journey?
                   </p>
                   <button
@@ -249,13 +235,12 @@ export default function ServicePage() {
                     <ArrowRight size={16} />
                   </button>
                 </div>
-              </motion.div>
-            </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Other Services */}
       <section className="py-20 bg-brand-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
