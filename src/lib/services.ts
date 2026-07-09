@@ -18,7 +18,7 @@ export const services: Service[] = [
     title: 'Frozen Shoulder Treatment',
     tagline: 'Restore Full Shoulder Mobility',
     descriptionShort: 'Specialized mobilization and therapeutic exercises to restore full shoulder range of motion and eliminate chronic stiffness.',
-    image: 'https://images.pexels.com/photos/7659740/pexels-photo-7659740.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/images/frozen-shoulder.jpg',
     tag: 'Orthopaedic',
     highlights: [
       'Adhesive Capsulitis Specialist',
@@ -41,7 +41,7 @@ export const services: Service[] = [
     title: 'Back Pain Treatment',
     tagline: 'Evidence-Based Spinal Therapy',
     descriptionShort: 'Evidence-based spinal therapy combining manual therapy, postural correction, and targeted strengthening programs.',
-    image: 'https://images.pexels.com/photos/7659564/pexels-photo-7659564.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/images/back-pain.jpg',
     tag: 'Spine',
     highlights: [
       'Comprehensive Spine Assessment',
@@ -64,7 +64,7 @@ export const services: Service[] = [
     title: 'Neck Pain Treatment',
     tagline: 'Advanced Cervical Spine Therapy',
     descriptionShort: 'Advanced cervical spine therapy addressing disc problems, muscle tension, and postural imbalances causing neck pain.',
-    image: 'https://images.pexels.com/photos/8460157/pexels-photo-8460157.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/images/neck-pain.jpg',
     tag: 'Cervical',
     highlights: [
       'Cervical Spine Specialist',
@@ -87,7 +87,7 @@ export const services: Service[] = [
     title: 'Sports Injury Rehabilitation',
     tagline: 'Return to Peak Performance',
     descriptionShort: 'High-performance recovery programs for athletes with ACL injuries, muscle tears, and sport-specific rehabilitation needs.',
-    image: 'https://images.pexels.com/photos/6740747/pexels-photo-6740747.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/images/sports-rehab.jpg',
     tag: 'Sports',
     highlights: [
       'Sports-Specific Rehabilitation',
@@ -110,7 +110,7 @@ export const services: Service[] = [
     title: 'Post-Surgery Rehabilitation',
     tagline: 'Structured Recovery Protocols',
     descriptionShort: 'Structured recovery protocols following joint replacements, spinal surgeries, and other orthopaedic procedures.',
-    image: 'https://images.pexels.com/photos/7579831/pexels-photo-7579831.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/images/post-surgery.jpg',
     tag: 'Recovery',
     highlights: [
       'Post-Operative Protocols',
@@ -133,7 +133,7 @@ export const services: Service[] = [
     title: 'Arthritis Management',
     tagline: 'Maintain an Active Lifestyle',
     descriptionShort: 'Pain management and functional rehabilitation for rheumatoid and osteoarthritis patients to maintain an active lifestyle.',
-    image: 'https://images.pexels.com/photos/7089401/pexels-photo-7089401.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/images/arthritis-care.jpg',
     tag: 'Rheumatology',
     highlights: [
       'RA & OA Management',
@@ -156,7 +156,7 @@ export const services: Service[] = [
     title: 'Stroke Rehabilitation',
     tagline: 'Rebuild Movement & Independence',
     descriptionShort: 'Neurological rehabilitation programs focusing on motor function recovery, balance, and return to independence post-stroke.',
-    image: 'https://images.pexels.com/photos/8376298/pexels-photo-8376298.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/images/stroke-rehab.jpg',
     tag: 'Neurology',
     highlights: [
       'Neurological Rehabilitation',
@@ -179,7 +179,7 @@ export const services: Service[] = [
     title: "Parkinson's Disease Rehab",
     tagline: 'Move Better, Live Better',
     descriptionShort: "LSVT BIG and specialized physiotherapy to improve movement, reduce rigidity, and enhance quality of life for Parkinson's patients.",
-    image: 'https://images.pexels.com/photos/7659734/pexels-photo-7659734.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/images/parkinsons-therapy.jpg',
     tag: 'Neurology',
     highlights: [
       'LSVT BIG Certified',
