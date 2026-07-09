@@ -5,7 +5,12 @@ export function useIsTouchDevice() {
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(pointer: coarse)');
-    const updateIsTouch = () => setIsTouchDevice(mediaQuery.matches);
+    const hasTouchPoints = () =>
+      'ontouchstart' in window ||
+      navigator.maxTouchPoints > 0 ||
+      (navigator as any).msMaxTouchPoints > 0;
+
+    const updateIsTouch = () => setIsTouchDevice(mediaQuery.matches || hasTouchPoints());
 
     updateIsTouch();
     if (mediaQuery.addEventListener) {
