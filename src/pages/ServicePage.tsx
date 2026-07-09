@@ -56,30 +56,6 @@ export default function ServicePage() {
     className="w-full h-[220px] object-cover object-center sm:h-[480px]"
   />
   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-  
-  {/* Shrunk container: Changed left/right pins to max-w, reduced padding to p-4 */}
-  <div className="absolute left-4 bottom-4 max-w-[calc(100%-32px)] sm:max-w-xl rounded-2xl bg-white/90 border border-white shadow-md p-4 backdrop-blur-xl">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <div className="text-[10px] uppercase tracking-[0.2em] text-purple font-semibold mb-1">
-          {service.tag}
-        </div>
-        {/* Reduced heading sizes from text-3xl to text-xl */}
-        <h2 className="font-poppins text-xl sm:text-2xl text-charcoal font-extrabold leading-tight">
-          {service.title}
-        </h2>
-        {/* Reduced paragraph margin and max width */}
-        <p className="font-inter text-xs text-brand-muted mt-1.5 max-w-sm">
-          {service.tagline}
-        </p>
-      </div>
-      {/* Scaled down the right side-badge slightly */}
-      <div className="hidden sm:block rounded-2xl bg-brand-bg/90 border border-brand-border px-3 py-2 text-xs text-brand-muted">
-        {service.duration}
-        <span className="block mt-1 text-brand-text font-semibold">{service.sessions}</span>
-      </div>
-    </div>
-  </div>
 </div>
 
             </motion.div>
