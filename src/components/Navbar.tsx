@@ -4,11 +4,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Phone } from 'lucide-react';
 
 const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'About', href: '#about' },
-  { label: 'Why Us', href: '#why-us' },
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: 'Why Us', href: '/why-us' },
   { label: 'Testimonials', href: '#testimonials' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -22,7 +22,21 @@ export default function Navbar() {
     const onScroll = () => {
       setScrolled(window.scrollY > 30);
 
-      const sections = navLinks.map(l => l.href.slice(1));
+      const currentPath = window.location.pathname;
+      if (currentPath === '/services') {
+        setActive('services');
+        return;
+      }
+      if (currentPath === '/about') {
+        setActive('about');
+        return;
+      }
+      if (currentPath === '/why-us') {
+        setActive('why-us');
+        return;
+      }
+
+      const sections = navLinks.map(l => l.href.replace('/', '').replace('#', ''));
       for (const id of [...sections].reverse()) {
         const el = document.getElementById(id);
         if (el && window.scrollY >= el.offsetTop - 120) {
@@ -31,15 +45,37 @@ export default function Navbar() {
         }
       }
     };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const scrollTo = (href: string) => {
-    setMobileOpen(false);
-    const id = href.slice(1);
+    const id = href.replace('/', '').replace('#', '');
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleNavClick = (href: string, e?: React.MouseEvent<HTMLElement>) => {
+    e?.preventDefault();
+    setMobileOpen(false);
+
+    if (href.startsWith('/')) {
+      navigate(href);
+      return;
+    }
+
+    if (window.location.pathname === '/') {
+      scrollTo(href);
+      return;
+    }
+
+    navigate('/');
+    window.setTimeout(() => {
+      scrollTo(href);
+    }, 80);
   };
 
   return (
@@ -58,8 +94,8 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <motion.a
-              href="#home"
-              onClick={e => { e.preventDefault(); scrollTo('#home'); }}
+              href="/"
+              onClick={e => { e.preventDefault(); navigate('/'); }}
               className="flex-shrink-0"
               whileHover={{ scale: 1.02 }}
               transition={{ type: 'spring', stiffness: 400 }}
@@ -77,9 +113,9 @@ export default function Navbar() {
                 <a
                   key={link.label}
                   href={link.href}
-                  onClick={e => { e.preventDefault(); scrollTo(link.href); }}
+                  onClick={e => handleNavClick(link.href, e)}
                   className={`relative px-4 py-2 font-inter text-sm font-medium transition-colors duration-300 group ${
-                    active === link.href.slice(1)
+                    active === link.href.replace('/', '').replace('#', '')
                       ? 'text-purple'
                       : scrolled
                       ? 'text-brand-text hover:text-purple'
@@ -89,7 +125,7 @@ export default function Navbar() {
                   {link.label}
                   <span
                     className={`absolute bottom-0 left-4 right-4 h-0.5 bg-purple rounded-full transition-all duration-300 ${
-                      active === link.href.slice(1) ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100'
+                      active === link.href.replace('/', '').replace('#', '') ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100'
                     }`}
                   />
                 </a>
@@ -154,12 +190,12 @@ export default function Navbar() {
                   <motion.a
                     key={link.label}
                     href={link.href}
-                    onClick={e => { e.preventDefault(); scrollTo(link.href); }}
+                    onClick={e => handleNavClick(link.href, e)}
                     initial={{ opacity: 0, x: 30 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.07 }}
                     className={`px-4 py-3 rounded-xl font-poppins font-medium text-base transition-all duration-300 ${
-                      active === link.href.slice(1)
+                      active === link.href.replace('/', '').replace('#', '')
                         ? 'bg-purple text-white'
                         : 'text-brand-text hover:bg-brand-bg hover:text-purple'
                     }`}

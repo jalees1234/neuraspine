@@ -5,8 +5,8 @@ import { ArrowRight, ChevronRight, Users, Star, Award, Stethoscope } from 'lucid
 import { useIsTouchDevice } from '../lib/useIsTouchDevice';
 
 const stats = [
-  { value: '5000+', label: 'Patients Treated', icon: Users },
-  { value: '15+', label: 'Years Experience', icon: Award },
+  { value: '1000+', label: 'Patients Treated', icon: Users },
+  { value: '5+', label: 'Years Experience', icon: Award },
   { value: '98%', label: 'Patient Satisfaction', icon: Star },
   { value: '100%', label: 'Evidence-Based', icon: Stethoscope },
 ];
@@ -101,7 +101,7 @@ export default function Hero() {
           {/* Left: Content */}
           <motion.div variants={container} initial="hidden" animate="show">
             {/* Tag */}
-            <motion.div variants={item} className="mb-6">
+            <motion.div variants={item} className="mb-3">
               <span className="section-tag">
                 <ChevronRight size={14} />
                 Experience the best Physiotherapy services in Lahore.
@@ -109,20 +109,28 @@ export default function Hero() {
             </motion.div>
 
             {/* Heading */}
-            <motion.h1 variants={item} className="font-poppins font-bold text-3xl sm:text-4xl lg:text-5xl leading-[1.1] text-charcoal mb-6">
+            <motion.h1 variants={item} className="font-poppins font-bold text-3xl sm:text-4xl lg:text-5xl leading-[1.1] text-charcoal mb-3">
               Evidence-Based Treatment For<br></br>{' '}
               <span className="relative">
                 <span className="text-purple">Spine & Movement Disorders.</span>
               </span>
             </motion.h1>
 
+            {/* Sub-heading Line */}
+<motion.p 
+  variants={item} 
+    className="font-inter font-black italic text-charcoal text-2xl mb-0.5"
+>
+-Beyond The Pain
+</motion.p>
+
             {/* Description */}
-            <motion.p variants={item} className="font-inter text-brand-muted text-lg leading-relaxed mb-8 max-w-lg">
+            <motion.p variants={item} className="font-inter text-brand-muted text-lg leading-relaxed mb-6 max-w-lg">
               NeuraSpine is a leading physiotherapy and rehabilitation clinic specializing in back pain, neck pain, sciatica, slipped disc (herniated disc), frozen shoulder, arthritis, knee pain, sports injuries, stroke rehabilitation, Parkinson's disease, post-operative rehabilitation, pelvic floor physiotherapy, and women's health.
             </motion.p>
 
             {/* Buttons */}
-            <motion.div variants={item} className="flex flex-wrap gap-4 mb-12">
+            <motion.div variants={item} className="flex flex-wrap gap-4 mb-8">
               <motion.button
                 onClick={() => navigate('/book')}
                 className="btn-primary flex items-center gap-2 text-base px-7 py-3.5"
@@ -251,7 +259,7 @@ export default function Hero() {
                 </div>
                 <div className="w-px h-8 bg-brand-border" />
                 <div className="text-center">
-                  <div className="font-poppins font-bold text-purple text-lg">5K+</div>
+                  <div className="font-poppins font-bold text-purple text-lg">1K+</div>
                   <div className="font-inter text-brand-muted text-xs">Patients</div>
                 </div>
               </div>

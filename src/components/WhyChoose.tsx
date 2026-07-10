@@ -1,13 +1,14 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Brain, FlaskConical, ClipboardList, Dumbbell } from 'lucide-react';
+import { useNavigate } from '../lib/router';
 
 const reasons = [
   {
     icon: Brain,
     title: 'Experienced Physiotherapists',
     description: 'Our team holds advanced clinical degrees and brings decades of combined expertise across neuro, orthopaedic, and sports rehabilitation.',
-    stat: '15+ Years',
+    stat: '5+ Years',
     statLabel: 'Combined Experience',
   },
   {
@@ -21,7 +22,7 @@ const reasons = [
     icon: ClipboardList,
     title: 'Personalized Recovery Plans',
     description: 'No two patients are alike. Every treatment plan is individually designed following a thorough clinical assessment of your unique condition.',
-    stat: '5000+',
+    stat: '1000+',
     statLabel: 'Plans Created',
   },
   {
@@ -36,6 +37,7 @@ const reasons = [
 export default function WhyChoose() {
   const headingRef = useRef(null);
   const inView = useInView(headingRef, { once: true, margin: '-100px' });
+  const navigate = useNavigate();
 
   return (
     <section id="why-us" className="py-24 bg-white relative overflow-hidden">
@@ -107,6 +109,21 @@ export default function WhyChoose() {
             );
           })}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-center mt-12"
+        >
+          <button
+            onClick={() => navigate('/why-us')}
+            className="btn-primary"
+          >
+            Learn More
+          </button>
+        </motion.div>
       </div>
     </section>
   );

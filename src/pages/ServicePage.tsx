@@ -68,7 +68,7 @@ export default function ServicePage() {
               className="space-y-8"
             >
               <button
-                onClick={() => navigate('/')}
+                onClick={() => navigate('/services')}
                 className="inline-flex items-center gap-2 text-purple font-medium hover:text-purple-800 transition-colors"
               >
                 <ArrowLeft size={18} />

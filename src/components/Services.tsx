@@ -65,7 +65,7 @@ function ServiceCard({ slug, title, description, image, tag, index }: {
   );
 }
 
-export default function Services() {
+export default function Services({ showPageButton = true }: { showPageButton?: boolean }) {
   const headingRef = useRef(null);
   const headingInView = useInView(headingRef, { once: true, margin: '-100px' });
   const navigate = useNavigate();
@@ -115,8 +115,16 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-center mt-12"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12"
         >
+          {showPageButton && (
+            <button
+              onClick={() => navigate('/services')}
+              className="btn-outline text-base px-8 py-4"
+            >
+              View Advanced Services
+            </button>
+          )}
           <button
             onClick={() => navigate('/book')}
             className="btn-primary text-base px-8 py-4"

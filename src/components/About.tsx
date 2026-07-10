@@ -1,12 +1,13 @@
 import { useRef, useEffect, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { CheckCircle2, Target, Eye } from 'lucide-react';
+import { useNavigate } from '../lib/router';
 
 const counters = [
-  { end: 15, suffix: '+', label: 'Years Experience' },
-  { end: 5000, suffix: '+', label: 'Patients Treated' },
+  { end: 5, suffix: '+', label: 'Years Experience' },
+  { end: 1000, suffix: '+', label: 'Patients Treated' },
   { end: 98, suffix: '%', label: 'Success Rate' },
-  { end: 8, suffix: '', label: 'Specializations' },
+  { end: 100, suffix: '%', label: 'Evidence-Based' },
 ];
 
 function Counter({ end, suffix, label, started }: { end: number; suffix: string; label: string; started: boolean }) {
@@ -54,6 +55,7 @@ export default function About() {
   const counterRef = useRef(null);
   const inView = useInView(headingRef, { once: true, margin: '-100px' });
   const counterInView = useInView(counterRef, { once: true, margin: '-50px' });
+  const navigate = useNavigate();
 
   return (
     <section id="about" className="py-24 bg-white overflow-hidden">
@@ -112,7 +114,7 @@ export default function About() {
               Compassion
             </h2>
             <p className="font-inter text-brand-muted text-base leading-relaxed mb-6">
-              NeuraSpine Physiotherapy & Wellness is a premier rehabilitation clinic in DHA Phase 6, Lahore. We are dedicated to delivering world-class physiotherapy through evidence-based practice, advanced techniques, and a patient-first philosophy.
+              NeuraSpine Physiotherapy & Wellness is a premier rehabilitation clinic in DHA Phase 6, Lahore. We are dedicated to deliver the best physiotherapy through evidence-based practice, advanced techniques, and a patient-first philosophy.
             </p>
 
             {/* Mission & Vision */}
@@ -155,10 +157,10 @@ export default function About() {
             </ul>
 
             <button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => navigate('/about')}
               className="btn-primary"
             >
-              Meet Our Team
+              Learn More
             </button>
           </motion.div>
         </div>
