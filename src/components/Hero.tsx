@@ -1,26 +1,61 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from '../lib/router';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, ChevronRight, Users, Star, Award, Stethoscope } from 'lucide-react';
+import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import { ArrowRight, ChevronRight } from 'lucide-react';
 import { useIsTouchDevice } from '../lib/useIsTouchDevice';
 
-const stats = [
-  { value: '1000+', label: 'Patients Treated', icon: Users },
-  { value: '5+', label: 'Years Experience', icon: Award },
-  { value: '98%', label: 'Patient Satisfaction', icon: Star },
-  { value: '100%', label: 'Evidence-Based', icon: Stethoscope },
+const counters = [
+  { end: 1000, suffix: '+', label: 'Patients Treated' },
+  { end: 5, suffix: '+', label: 'Years Experience' },
+  { end: 98, suffix: '%', label: 'Patient Satisfaction' },
+  { end: 100, suffix: '%', label: 'Evidence-Based' },
 ];
 
+function Counter({ end, suffix, label, started }: { end: number; suffix: string; label: string; started: boolean }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!started) return;
+    let frame = 0;
+    const duration = 2000;
+    const fps = 60;
+    const totalFrames = (duration / 1000) * fps;
+
+    const timer = setInterval(() => {
+      frame++;
+      const progress = frame / totalFrames;
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.min(Math.round(eased * end), end));
+      if (frame >= totalFrames) clearInterval(timer);
+    }, 1000 / fps);
+
+    return () => clearInterval(timer);
+  }, [started, end]);
+
+  return (
+    <div className="text-center">
+      <div className="font-poppins font-extrabold text-3xl sm:text-4xl text-white">
+        {count.toLocaleString()}{suffix}
+      </div>
+      <div className="font-inter text-white/60 text-sm mt-1">{label}</div>
+    </div>
+  );
+}
+
 const treatments = [
+  'General Consultation',
+  'Back Pain/Sciatica',
   'Frozen Shoulder',
-  'Back Pain',
   'Neck Pain',
   'Sports Injury',
-  'Post Surgery',
-  'Arthritis',
+  'Women Health & Pelvic Floor',
+  'Post-Surgery Rehab',
+  'Arthritis and Joint Care',
   'Stroke Rehab',
-  "Parkinson's",
-  'General Consultation',
+  "Parkinson's Disease",
+  'Fibromyalgia',
+  'Dry Needling',
+  'Electrotherapy',
 ];
 
 const container = {
@@ -42,6 +77,9 @@ export default function Hero() {
 
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', phone: '', treatment: '', date: '' });
+
+  const counterRef = useRef(null);
+  const counterInView = useInView(counterRef, { once: true, margin: '-50px' });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -148,16 +186,6 @@ export default function Hero() {
               >
                 Explore Services
               </motion.button>
-            </motion.div>
-
-            {/* Stats */}
-            <motion.div variants={item} className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {stats.map((s) => (
-                <div key={s.label} className="text-center sm:text-left">
-                  <div className="font-poppins font-extrabold text-2xl text-charcoal">{s.value}</div>
-                  <div className="font-inter text-brand-muted text-xs mt-0.5 leading-snug">{s.label}</div>
-                </div>
-              ))}
             </motion.div>
           </motion.div>
 
@@ -266,6 +294,19 @@ export default function Hero() {
             </motion.div>
           </motion.div>
         </div>
+
+        {/* Animated counter strip */}
+        <motion.div
+          ref={counterRef}
+          initial={{ opacity: 0, y: 40 }}
+          animate={counterInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7 }}
+          className="mt-16 bg-charcoal rounded-3xl p-10 grid grid-cols-2 lg:grid-cols-4 gap-8"
+        >
+          {counters.map(c => (
+            <Counter key={c.label} {...c} started={counterInView} />
+          ))}
+        </motion.div>
       </div>
     </section>
   );

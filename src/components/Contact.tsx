@@ -3,8 +3,19 @@ import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Send, CheckCircle2 } from 'lucide-react';
 
 const treatments = [
-  'Frozen Shoulder', 'Back Pain', 'Neck Pain', 'Sports Injury',
-  'Post Surgery', 'Arthritis', 'Stroke Rehab', "Parkinson's", 'Other',
+  'General Consultation',
+  'Back Pain/Sciatica',
+  'Frozen Shoulder',
+  'Neck Pain',
+  'Sports Injury',
+  'Women Health & Pelvic Floor',
+  'Post-Surgery Rehab',
+  'Arthritis and Joint Care',
+  'Stroke Rehab',
+  "Parkinson's Disease",
+  'Fibromyalgia',
+  'Dry Needling',
+  'Electrotherapy',
 ];
 
 export default function Contact() {

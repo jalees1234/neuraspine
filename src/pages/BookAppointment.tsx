@@ -9,15 +9,18 @@ import { supabase } from '../lib/supabase';
 
 const concerns = [
   'General Consultation',
-  'Spine & Back Pain',
+  'Back Pain/Sciatica',
   'Frozen Shoulder',
   'Neck Pain',
   'Sports Injury',
   'Women Health & Pelvic Floor',
   'Post-Surgery Rehab',
-  'Arthritis Management',
-  'Stroke Rehabilitation',
+  'Arthritis and Joint Care',
+  'Stroke Rehab',
   "Parkinson's Disease",
+  "Fibromyalgia",
+  "Dry Needling",
+  "Electrotherapy",
 ];
 
 const timeSlots = [

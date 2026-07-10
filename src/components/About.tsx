@@ -1,45 +1,7 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { CheckCircle2, Target, Eye } from 'lucide-react';
 import { useNavigate } from '../lib/router';
-
-const counters = [
-  { end: 5, suffix: '+', label: 'Years Experience' },
-  { end: 1000, suffix: '+', label: 'Patients Treated' },
-  { end: 98, suffix: '%', label: 'Success Rate' },
-  { end: 100, suffix: '%', label: 'Evidence-Based' },
-];
-
-function Counter({ end, suffix, label, started }: { end: number; suffix: string; label: string; started: boolean }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!started) return;
-    let frame = 0;
-    const duration = 2000;
-    const fps = 60;
-    const totalFrames = (duration / 1000) * fps;
-
-    const timer = setInterval(() => {
-      frame++;
-      const progress = frame / totalFrames;
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.min(Math.round(eased * end), end));
-      if (frame >= totalFrames) clearInterval(timer);
-    }, 1000 / fps);
-
-    return () => clearInterval(timer);
-  }, [started, end]);
-
-  return (
-    <div className="text-center">
-      <div className="font-poppins font-extrabold text-3xl sm:text-4xl text-white">
-        {count.toLocaleString()}{suffix}
-      </div>
-      <div className="font-inter text-white/60 text-sm mt-1">{label}</div>
-    </div>
-  );
-}
 
 const features = [
   'Fully certified and licensed physiotherapists',
@@ -52,9 +14,7 @@ const features = [
 
 export default function About() {
   const headingRef = useRef(null);
-  const counterRef = useRef(null);
   const inView = useInView(headingRef, { once: true, margin: '-100px' });
-  const counterInView = useInView(counterRef, { once: true, margin: '-50px' });
   const navigate = useNavigate();
 
   return (
@@ -164,20 +124,6 @@ export default function About() {
             </button>
           </motion.div>
         </div>
-
-        {/* Counter strip */}
-        <motion.div
-          ref={counterRef}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mt-20 bg-charcoal rounded-3xl p-10 grid grid-cols-2 lg:grid-cols-4 gap-8"
-        >
-          {counters.map(c => (
-            <Counter key={c.label} {...c} started={counterInView} />
-          ))}
-        </motion.div>
       </div>
     </section>
   );
