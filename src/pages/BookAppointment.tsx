@@ -6,6 +6,7 @@ import {
   ArrowLeft, CheckCircle2, AlertCircle, ChevronDown, Users
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { notifySupabaseEvent } from '../lib/notify';
 
 const concerns = [
   'General Consultation',
@@ -85,7 +86,7 @@ export default function BookAppointment() {
     setStatus('loading');
     setErrorMsg('');
 
-    const { error } = await supabase.from('bookings').insert({
+    const { data, error } = await supabase.from('bookings').insert({
       full_name: form.fullName,
       phone: form.phone,
       email: form.email || null,
@@ -98,9 +99,24 @@ export default function BookAppointment() {
     });
 
     if (error) {
+      console.error('Supabase booking insert failed', error, { form });
       setStatus('error');
-      setErrorMsg('Something went wrong. Please try again or call us directly.');
+      setErrorMsg(`Something went wrong. Please try again or call us directly. (${error.message})`);
     } else {
+      await notifySupabaseEvent({
+        type: 'booking',
+        payload: {
+          fullName: form.fullName,
+          phone: form.phone,
+          email: form.email,
+          age: form.age,
+          gender: form.gender,
+          primaryConcern: form.primaryConcern,
+          preferredDate: form.preferredDate,
+          timeSlot: form.timeSlot,
+          problemDescription: form.problemDescription,
+        },
+      });
       setStatus('success');
     }
   };

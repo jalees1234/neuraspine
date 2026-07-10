@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Send, CheckCircle2 } from 'lucide-react';
+import { supabase } from '../lib/supabase';
+import { notifySupabaseEvent } from '../lib/notify';
 
 const treatments = [
   'General Consultation',
@@ -18,18 +20,63 @@ const treatments = [
   'Electrotherapy',
 ];
 
+// Shared classes for form controls — dark translucent background,
+// WHITE text, and a visibly lighter placeholder so nothing is white-on-white.
+const inputClasses =
+  'w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 font-inter text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-purple focus:bg-white/10 transition-colors duration-300';
+
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', treatment: '', message: '' });
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    treatment: '',
+    message: '',
+  });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
+    setError(null);
+
+    const { data, error: insertError } = await supabase.from('messages').insert({
+      name: form.name,
+      email: form.email,
+      phone: form.phone || null,
+      treatment: form.treatment || null,
+      message: form.message,
+    });
+
+    if (insertError) {
+      console.error('Supabase messages insert failed', insertError, { form });
+      setError(`Unable to send your message right now. Please try again later. (${insertError.message})`);
       setLoading(false);
-      setSubmitted(true);
-    }, 1500);
+      return;
+    }
+
+    await notifySupabaseEvent({
+      type: 'contact_message',
+      payload: {
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        treatment: form.treatment,
+        message: form.message,
+      },
+    });
+
+    setLoading(false);
+    setSubmitted(true);
   };
 
   return (
@@ -161,115 +208,142 @@ export default function Contact() {
             </div>
 
             {/* Right: Form */}
-            <div className="p-8 sm:p-12 lg:p-14 bg-white/[0.03] border-l border-white/10">
-              <h3 className="font-poppins font-bold text-white text-2xl mb-2">Send an Instant Message</h3>
-              <p className="font-inter text-white/50 text-sm mb-8">
-                Our patient relationship team answers all clinical questions within 2 hours.
-              </p>
-
+            <div className="bg-white/[0.03] p-8 sm:p-12 lg:p-14 border-t lg:border-t-0 lg:border-l border-white/10">
               {submitted ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="text-center py-16"
+                  transition={{ duration: 0.5 }}
+                  className="h-full flex flex-col items-center justify-center text-center py-16"
                 >
-                  <div className="w-20 h-20 rounded-full bg-brand-success/15 flex items-center justify-center mx-auto mb-5">
-                    <CheckCircle2 size={36} className="text-brand-success" />
+                  <div className="w-16 h-16 rounded-full bg-purple/20 flex items-center justify-center mb-6">
+                    <CheckCircle2 size={32} className="text-purple" />
                   </div>
-                  <p className="font-poppins font-bold text-white text-xl mb-2">Message Sent!</p>
-                  <p className="font-inter text-white/60 text-sm">We'll get back to you within 2 hours.</p>
+                  <h3 className="font-poppins font-bold text-2xl text-white mb-3">Message Sent</h3>
+                  <p className="font-inter text-white/60 text-sm max-w-xs">
+                    Thank you for reaching out. Our team will get back to you shortly to confirm your appointment details.
+                  </p>
                   <button
-                    onClick={() => setSubmitted(false)}
-                    className="mt-6 btn-primary"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setForm({ name: '', email: '', phone: '', treatment: '', message: '' });
+                    }}
+                    className="mt-8 font-poppins font-semibold text-sm text-purple hover:text-white transition-colors duration-300"
                   >
-                    Send Another
+                    Send another message
                   </button>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block font-inter text-white/50 text-xs uppercase tracking-wider mb-1.5">Your Name</label>
-                      <input
-                        type="text"
-                        placeholder="e.g. Ahmed Ali"
-                        value={form.name}
-                        onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                        required
-                        className="w-full bg-white/8 border border-white/10 rounded-xl px-4 py-3 font-inter text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-purple/60 focus:shadow-[0_0_0_3px_rgba(89,46,140,0.15)] transition-all duration-300"
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-inter text-white/50 text-xs uppercase tracking-wider mb-1.5">Email Address</label>
-                      <input
-                        type="email"
-                        placeholder="e.g. ahmed@gmail.com"
-                        value={form.email}
-                        onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                        required
-                        className="w-full bg-white/8 border border-white/10 rounded-xl px-4 py-3 font-inter text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-purple/60 focus:shadow-[0_0_0_3px_rgba(89,46,140,0.15)] transition-all duration-300"
-                      />
-                    </div>
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="mb-2">
+                    <span className="inline-block text-purple font-poppins font-semibold text-xs uppercase tracking-widest mb-4">
+                      Book an Appointment
+                    </span>
+                    <h3 className="font-poppins font-extrabold text-2xl sm:text-3xl text-white">
+                      Send Us a Message
+                    </h3>
                   </div>
 
-                  <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block font-inter text-white/50 text-xs uppercase tracking-wider mb-1.5">Phone Number</label>
+                      <label htmlFor="name" className="block font-inter text-xs text-white/50 mb-2">
+                        Full Name
+                      </label>
                       <input
-                        type="tel"
-                        placeholder="+92 300 0000000"
-                        value={form.phone}
-                        onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
-                        className="w-full bg-white/8 border border-white/10 rounded-xl px-4 py-3 font-inter text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-purple/60 focus:shadow-[0_0_0_3px_rgba(89,46,140,0.15)] transition-all duration-300"
+                        id="name"
+                        name="name"
+                        type="text"
+                        required
+                        value={form.name}
+                        onChange={handleChange}
+                        placeholder="John Doe"
+                        className={inputClasses}
                       />
                     </div>
                     <div>
-                      <label className="block font-inter text-white/50 text-xs uppercase tracking-wider mb-1.5">Treatment</label>
-                      <select
-                        value={form.treatment}
-                        onChange={e => setForm(f => ({ ...f, treatment: e.target.value }))}
-                        className="w-full bg-white/8 border border-white/10 rounded-xl px-4 py-3 font-inter text-sm text-white/80 focus:outline-none focus:border-purple/60 focus:shadow-[0_0_0_3px_rgba(89,46,140,0.15)] transition-all duration-300"
-                        style={{ background: 'rgba(255,255,255,0.08)' }}
-                      >
-                        <option value="" style={{ background: '#1e1e26' }}>Select treatment</option>
-                        {treatments.map(t => (
-                          <option key={t} value={t} style={{ background: '#1e1e26' }}>{t}</option>
-                        ))}
-                      </select>
+                      <label htmlFor="phone" className="block font-inter text-xs text-white/50 mb-2">
+                        Phone Number
+                      </label>
+                      <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        value={form.phone}
+                        onChange={handleChange}
+                        placeholder="+92 3XX XXXXXXX"
+                        className={inputClasses}
+                      />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block font-inter text-white/50 text-xs uppercase tracking-wider mb-1.5">Inquiry Details</label>
-                    <textarea
-                      placeholder="Tell us about your back/neck pain or rehabilitation requirement..."
-                      value={form.message}
-                      onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
-                      rows={4}
+                    <label htmlFor="email" className="block font-inter text-xs text-white/50 mb-2">
+                      Email Address
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
                       required
-                      className="w-full bg-white/8 border border-white/10 rounded-xl px-4 py-3 font-inter text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-purple/60 focus:shadow-[0_0_0_3px_rgba(89,46,140,0.15)] transition-all duration-300 resize-none"
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="you@example.com"
+                      className={inputClasses}
                     />
                   </div>
 
-                  <motion.button
+                  <div>
+                    <label htmlFor="treatment" className="block font-inter text-xs text-white/50 mb-2">
+                      Treatment Interested In
+                    </label>
+                    <select
+                      id="treatment"
+                      name="treatment"
+                      value={form.treatment}
+                      onChange={handleChange}
+                      className={`${inputClasses} appearance-none cursor-pointer`}
+                    >
+                      <option value="" className="bg-charcoal text-white">
+                        Select a treatment
+                      </option>
+                      {treatments.map((t) => (
+                        <option key={t} value={t} className="bg-charcoal text-white">
+                          {t}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="message" className="block font-inter text-xs text-white/50 mb-2">
+                      Message
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      required
+                      rows={4}
+                      value={form.message}
+                      onChange={handleChange}
+                      placeholder="Tell us a bit about your condition or what you're looking for..."
+                      className={`${inputClasses} resize-none`}
+                    />
+                  </div>
+
+                  {error && (
+                    <p className="font-inter text-sm text-red-400 bg-red-400/10 border border-red-400/20 rounded-xl px-4 py-3">
+                      {error}
+                    </p>
+                  )}
+
+                  <button
                     type="submit"
                     disabled={loading}
-                    className="btn-primary w-full py-4 flex items-center justify-center gap-2 mt-2"
-                    whileHover={{ scale: 1.01 }}
-                    whileTap={{ scale: 0.99 }}
+                    className="w-full flex items-center justify-center gap-2 bg-purple hover:bg-purple/90 disabled:opacity-60 disabled:cursor-not-allowed text-white font-poppins font-semibold text-sm rounded-xl px-6 py-4 transition-colors duration-300"
                   >
-                    {loading ? (
-                      <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
-                      </svg>
-                    ) : (
-                      <>
-                        <Send size={18} />
-                        Send Message
-                      </>
-                    )}
-                  </motion.button>
+                    {loading ? 'Sending...' : 'Send Message'}
+                    {!loading && <Send size={16} />}
+                  </button>
                 </form>
               )}
             </div>
