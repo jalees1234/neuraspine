@@ -24,7 +24,7 @@ function ServiceCard({ slug, title, description, image, tag, index }: {
       className="group bg-white rounded-2xl overflow-hidden border border-brand-border card-hover cursor-pointer"
     >
       {/* Image */}
-      <div className="relative h-52 overflow-hidden">
+       <div className="relative h-72 md:h-52 overflow-hidden">
         <img
           src={image}
           alt={title}
