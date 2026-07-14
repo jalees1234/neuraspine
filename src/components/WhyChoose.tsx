@@ -62,8 +62,25 @@ export default function WhyChoose() {
             <span className="text-purple">NeuraSpine?</span>
           </h2>
           <p className="font-inter text-brand-muted text-lg max-w-2xl mx-auto">
-            We combine clinical excellence with compassionate care to deliver results that truly transform lives.
+            Pain may bring you in, but it should never define how you live.
+
+Every person who walks through our doors has a different story. It may be a parent wanting to lift their child without pain, someone recovering after surgery, or an individual taking their first confident steps after a neurological condition. Every story deserves an approach that is just as individual.
           </p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-8"
+          >
+            <button
+              onClick={() => navigate('/why-us')}
+              className="btn-primary"
+            >
+              Learn More
+            </button>
+          </motion.div>
         </motion.div>
 
         {/* Cards */}
@@ -110,20 +127,6 @@ export default function WhyChoose() {
           })}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-center mt-12"
-        >
-          <button
-            onClick={() => navigate('/why-us')}
-            className="btn-primary"
-          >
-            Learn More
-          </button>
-        </motion.div>
       </div>
     </section>
   );

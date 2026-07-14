@@ -3,30 +3,6 @@ import Footer from '../components/Footer';
 import WhatsAppButton from '../components/WhatsAppButton';
 import ScrollProgress from '../components/ScrollProgress';
 import { motion } from 'framer-motion';
-import { Brain, FlaskConical, ClipboardList, Dumbbell } from 'lucide-react';
-
-const reasons = [
-  {
-    icon: Brain,
-    title: 'Experienced Physiotherapists',
-    description: 'Our team brings advanced clinical experience tailored to neuro, orthopaedic, and sports rehabilitation.',
-  },
-  {
-    icon: FlaskConical,
-    title: 'Evidence-Based Treatment',
-    description: 'Every therapy plan is grounded in current clinical research and updated regularly for the best outcomes.',
-  },
-  {
-    icon: ClipboardList,
-    title: 'Personalized Recovery Plans',
-    description: 'We develop treatment plans based on a detailed assessment of your condition, goals, and lifestyle.',
-  },
-  {
-    icon: Dumbbell,
-    title: 'Modern Rehabilitation Equipment',
-    description: 'Our clinic combines hands-on treatment with advanced rehabilitation tools and exercise programs.',
-  },
-];
 
 export default function WhyUsPage() {
   return (
@@ -40,36 +16,56 @@ export default function WhyUsPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="max-w-3xl mb-12"
+              className="mb-12"
             >
               <span className="section-tag mb-4">Why NeuraSpine</span>
-              <h1 className="font-poppins font-extrabold text-4xl sm:text-5xl text-charcoal mb-4">
+              <h1 className="font-poppins font-extrabold text-4xl sm:text-5xl text-charcoal mb-6">
                 Why Patients Choose <span className="text-purple">NeuraSpine</span>
               </h1>
-              <p className="font-inter text-brand-muted text-lg leading-relaxed">
-                We combine expert clinical care with compassion, modern tools, and a personal approach to recovery.
-              </p>
+              <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-8 items-start">
+                <div className="font-inter text-brand-muted text-lg leading-relaxed space-y-6">
+                  <p>
+                    Pain may bring you in, but it should never define how you live.
+                  </p>
+
+                  <p>
+                    Every person who walks through our doors has a different story. It may be a parent wanting to lift their child without pain, someone recovering after surgery, or an individual taking their first confident steps after a neurological condition. Every story deserves an approach that is just as individual.
+                  </p>
+
+                  <p>
+                    Recovery begins with understanding. We take the time to identify the underlying cause of your condition, understand your goals, and explain every step of your rehabilitation in clear, simple language. When you understand your condition, you become an active partner in your recovery—not just a patient receiving treatment.
+                  </p>
+
+                  <p>
+                    Your rehabilitation plan is designed specifically for you, combining evidence-based physiotherapy, hands-on treatment, targeted exercise, and movement-focused rehabilitation to help you recover safely, confidently, and with lasting results. Every recommendation has a purpose. Every session is focused on helping you move closer to the life you want to return to.
+                  </p>
+
+                  <p>
+                    Success is not measured by the number of appointments you attend. It is measured by your ability to move with confidence, return to the activities you enjoy, and live independently without unnecessary limitations. That is the outcome we work towards with every patient, every day.
+                  </p>
+
+                  <p>
+                    Because rehabilitation is about more than reducing pain.
+                  </p>
+
+                  <p>
+                    It's about getting your life back.
+                  </p>
+
+                  <p>
+                    Beyond the Pain.
+                  </p>
+                </div>
+
+                <div className="rounded-3xl overflow-hidden border border-brand-border bg-white shadow-sm">
+                  <img
+                    src="/images/post-surgery.jpg"
+                    alt="Physiotherapy treatment session"
+                    className="w-full h-full object-cover min-h-[320px]"
+                  />
+                </div>
+              </div>
             </motion.div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {reasons.map((r, i) => {
-                const Icon = r.icon;
-                return (
-                  <motion.div
-                    key={r.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: i * 0.08 }}
-                    className="bg-white rounded-2xl border border-brand-border p-8 shadow-sm"
-                  >
-                    <div className="w-14 h-14 rounded-2xl bg-purple/10 flex items-center justify-center mb-5">
-                      <Icon size={26} className="text-purple" />
-                    </div>
-                    <h2 className="font-poppins font-bold text-xl text-charcoal mb-3">{r.title}</h2>
-                    <p className="font-inter text-brand-muted text-sm leading-relaxed">{r.description}</p>
-                  </motion.div>
-                );
-              })}
-            </div>
           </div>
         </section>
       </main>

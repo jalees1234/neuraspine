@@ -33,14 +33,6 @@ function ServiceCard({ slug, title, description, image, tag, index }: {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-transparent to-transparent" />
 
-        {/* Tag */}
-        <div className="absolute top-4 left-4">
-          <span className="inline-flex items-center gap-1.5 bg-white/90 backdrop-blur-sm text-purple text-xs font-poppins font-semibold px-3 py-1.5 rounded-full">
-            <Activity size={11} />
-            {tag}
-          </span>
-        </div>
-
         {/* Purple border animation on hover */}
         <div className="absolute inset-0 border-2 border-purple/0 group-hover:border-purple/30 transition-all duration-500 rounded-2xl" />
       </div>

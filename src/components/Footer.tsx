@@ -3,7 +3,7 @@ import { MapPin, Phone, Mail, Facebook, Instagram, Twitter, Youtube } from 'luci
 
 const services = [
   'Frozen Shoulder', 'Back Pain Treatment', 'Neck Pain Treatment',
-  'Sports Injury', 'Post Surgery Rehab', 'Arthritis Management',
+  'Sports Injury','Women Health/Pelvic Floor Therapy', 'Post Surgery Rehab', 'Arthritis Management',
   'Stroke Rehabilitation', "Parkinson's Rehab",
 ];
 
@@ -47,7 +47,7 @@ export default function Footer() {
               className="h-12 w-auto object-contain mb-4 brightness-0 invert opacity-90"
             />
             <p className="font-inter text-white/50 text-sm leading-relaxed mb-5">
-              Evidence-based physiotherapy and rehabilitation clinic in DHA Phase 6, Lahore. Restoring movement and rebuilding lives since 2009.
+              Evidence-based physiotherapy and rehabilitation clinic in DHA Phase 6, Lahore. Restoring movement and rebuilding lives for Years.
             </p>
             {/* Socials */}
             <div className="flex gap-3">

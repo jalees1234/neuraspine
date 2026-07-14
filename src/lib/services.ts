@@ -79,8 +79,8 @@ export const services: Service[] = [
     sessions: 'Ongoing maintenance recommended',
   },
   {
-    slug: 'parkinsons-rehab',
-    title: "Parkinson's Rehab",
+    slug: "parkinson's disease rehab",
+    title: "Parkinson's Disease Rehab",
     tagline: 'Move Better, Live Better',
     descriptionShort: 'Specialized movement therapy to improve balance, walking, and confidence for Parkinson’s patients.',
     image: '/images/parkinsons-therapy.jpg',
