@@ -5,7 +5,7 @@ import { ArrowRight, ChevronRight } from 'lucide-react';
 import { useIsTouchDevice } from '../lib/useIsTouchDevice';
 
 const counters = [
-  { end: 1000, suffix: '+', label: 'Patients Treated' },
+  { end: 5000, suffix: '+', label: 'Patients Treated' },
   { end: 5, suffix: '+', label: 'Years Experience' },
   { end: 98, suffix: '%', label: 'Patient Satisfaction' },
   { end: 100, suffix: '%', label: 'Evidence-Based' },
@@ -287,7 +287,7 @@ export default function Hero() {
                 </div>
                 <div className="w-px h-8 bg-brand-border" />
                 <div className="text-center">
-                  <div className="font-poppins font-bold text-purple text-lg">1K+</div>
+                  <div className="font-poppins font-bold text-purple text-lg">5K+</div>
                   <div className="font-inter text-brand-muted text-xs">Patients</div>
                 </div>
               </div>
