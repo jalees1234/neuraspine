@@ -20,7 +20,7 @@ export default function WhyUsPage() {
             >
               <span className="section-tag mb-4">Why NeuraSpine</span>
               <h1 className="font-poppins font-extrabold text-4xl sm:text-5xl text-charcoal mb-6">
-                Why Patients Choose <span className="text-purple">NeuraSpine</span>
+                Why <span className="text-purple">NeuraSpine</span>
               </h1>
               <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-8 items-start">
                 <div className="font-inter text-brand-muted text-lg leading-relaxed space-y-6">
@@ -59,7 +59,7 @@ export default function WhyUsPage() {
 
                 <div className="rounded-3xl overflow-hidden border border-brand-border bg-white shadow-sm">
                   <img
-                    src="/images/post-surgery.jpg"
+                    src="/images/clinic.jpg"
                     alt="Physiotherapy treatment session"
                     className="w-full h-full object-cover min-h-[320px]"
                   />
