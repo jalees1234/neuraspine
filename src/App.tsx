@@ -33,7 +33,7 @@ function HomePage() {
           '@context': 'https://schema.org',
           '@type': 'Physician',
           name: 'NeuraSpine Physiotherapy & Wellness',
-          url: 'https://neuraspinephysio.com',
+          url: 'https://www.neuraspine.com',
           telephone: '+923238719323',
           address: {
             '@type': 'PostalAddress',

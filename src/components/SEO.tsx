@@ -12,7 +12,7 @@ type SEOProps = {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 };
 
-const siteUrl = 'https://neuraspinephysio.com';
+const siteUrl = 'https://www.neuraspine.com';
 const defaultTitle = 'NeuraSpine Physiotherapy & Wellness | Lahore';
 const defaultDescription =
   'NeuraSpine Physiotherapy & Wellness offers evidence-based physiotherapy in Lahore for back pain, neck pain, sports injury rehab, stroke rehabilitation, pelvic floor physiotherapy and more.';
