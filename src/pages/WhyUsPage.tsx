@@ -2,11 +2,18 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import WhatsAppButton from '../components/WhatsAppButton';
 import ScrollProgress from '../components/ScrollProgress';
+import SEO from '../components/SEO';
 import { motion } from 'framer-motion';
 
 export default function WhyUsPage() {
   return (
     <>
+      <SEO
+        title="Why Choose NeuraSpine for Physiotherapy"
+        description="Discover why NeuraSpine is a preferred physiotherapy clinic in Lahore for personalized care, evidence-based rehab, and lasting results."
+        keywords="best physiotherapy clinic Lahore, physiotherapy near me, evidence-based physiotherapy Lahore, personalized rehabilitation"
+        path="/why-us"
+      />
       <ScrollProgress />
       <Navbar />
       <main className="pt-24 bg-brand-bg">
@@ -61,6 +68,8 @@ export default function WhyUsPage() {
                   <img
                     src="/images/clinic.jpg"
                     alt="Physiotherapy treatment session"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover min-h-[320px]"
                   />
                 </div>

@@ -6,6 +6,7 @@ import {
   HeartPulse, Target, Sparkles, Phone, ArrowRight
 } from 'lucide-react';
 import { getServiceBySlug, services } from '../lib/services';
+import SEO from '../components/SEO';
 
 export default function ServicePage() {
   const navigate = useNavigate();
@@ -39,6 +40,12 @@ export default function ServicePage() {
 
   return (
     <div className="min-h-screen bg-brand-bg">
+      <SEO
+        title={`${service.title} | NeuraSpine Physiotherapy`}
+        description={`${service.descriptionShort} Book a consultation with NeuraSpine for expert physiotherapy care in Lahore.`}
+        keywords={`${service.title}, ${service.tag} physiotherapy Lahore, ${service.title.toLowerCase()} treatment Lahore`}
+        path={`/service/${service.slug}`}
+      />
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 xl:grid-cols-[1.05fr_0.95fr] items-center">
@@ -53,6 +60,8 @@ export default function ServicePage() {
   <img
     src={service.image}
     alt={service.title}
+    loading="lazy"
+    decoding="async"
     className="w-full h-[220px] object-cover object-center sm:h-[480px]"
   />
   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
@@ -250,6 +259,8 @@ export default function ServicePage() {
                   <img
                     src={s.image}
                     alt={s.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent" />

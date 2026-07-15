@@ -148,9 +148,9 @@ export default function Hero() {
 
             {/* Heading */}
             <motion.h1 variants={item} className="font-poppins font-bold text-3xl sm:text-4xl lg:text-5xl leading-[1.1] text-charcoal mb-3">
-              Evidence-Based Treatment For<br></br>{' '}
+              Physiotherapy Clinic in Lahore for<br></br>{' '}
               <span className="relative">
-                <span className="text-purple">Spine & Movement Disorders.</span>
+                <span className="text-purple">Back Pain, Sciatica, Sports Injuries & More.</span>
               </span>
             </motion.h1>
 
@@ -164,7 +164,7 @@ export default function Hero() {
 
             {/* Description */}
             <motion.p variants={item} className="font-inter text-brand-muted text-lg leading-relaxed mb-6 max-w-lg">
-              NeuraSpine is a leading physiotherapy and rehabilitation clinic specializing in back pain, neck pain, sciatica, slipped disc (herniated disc), frozen shoulder, arthritis, knee pain, sports injuries, stroke rehabilitation, Parkinson's disease, post-operative rehabilitation, pelvic floor physiotherapy, and women's health.
+              NeuraSpine is a leading physiotherapy and rehabilitation clinic in Lahore specializing in back pain treatment, neck pain treatment, sciatica physiotherapy, frozen shoulder treatment, arthritis and joint care, sports injury rehab, stroke rehabilitation, Parkinson’s disease rehab, post-surgical rehabilitation, pelvic floor physiotherapy, and women’s health.
             </motion.p>
 
             {/* Buttons */}

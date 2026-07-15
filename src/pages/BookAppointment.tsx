@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { notifySupabaseEvent } from '../lib/notify';
+import SEO from '../components/SEO';
 
 const concerns = [
   'General Consultation',
@@ -198,6 +199,12 @@ export default function BookAppointment() {
 
   return (
     <div className="min-h-screen bg-brand-bg">
+      <SEO
+        title="Book a Physiotherapy Consultation"
+        description="Book a physiotherapy consultation at NeuraSpine in Lahore for back pain, sciatica, neck pain, sports injuries, stroke rehab and more."
+        keywords="book physiotherapy appointment Lahore, book physiotherapist appointment, physiotherapy consultation Lahore"
+        path="/book"
+      />
       {/* Header */}
       <div className="bg-charcoal relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">

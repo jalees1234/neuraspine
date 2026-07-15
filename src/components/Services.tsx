@@ -78,11 +78,11 @@ export default function Services({ showPageButton = true }: { showPageButton?: b
             What We Treat
           </span>
           <h2 className="font-poppins font-extrabold text-4xl sm:text-5xl text-charcoal mb-4">
-            Our Physiotherapy{' '}
-            <span className="text-purple">Services</span>
+            Advanced Physiotherapy{' '}
+            <span className="text-purple">Services in Lahore</span>
           </h2>
           <p className="font-inter text-brand-muted text-lg max-w-2xl mx-auto">
-            Comprehensive rehabilitation and physiotherapy treatments tailored for every patient.
+            Evidence-based physiotherapy and rehabilitation services for back pain, neck pain, frozen shoulder, sciatica, stroke rehab, sports injuries and more.
           </p>
         </motion.div>
 

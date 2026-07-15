@@ -2,6 +2,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import WhatsAppButton from '../components/WhatsAppButton';
 import ScrollProgress from '../components/ScrollProgress';
+import SEO from '../components/SEO';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Target, Eye } from 'lucide-react';
 
@@ -17,6 +18,12 @@ const features = [
 export default function AboutPage() {
   return (
     <>
+      <SEO
+        title="About NeuraSpine Physiotherapy Clinic"
+        description="Learn about NeuraSpine Physiotherapy & Wellness, a trusted physiotherapy clinic in Lahore focused on evidence-based rehabilitation and patient-centered care."
+        keywords="physiotherapy clinic Lahore, trusted physiotherapist Lahore, rehabilitation clinic Lahore, evidence-based physiotherapy"
+        path="/about"
+      />
       <ScrollProgress />
       <Navbar />
       <main className="pt-24 bg-brand-bg">
@@ -31,6 +38,8 @@ export default function AboutPage() {
               <img
                 src="https://images.pexels.com/photos/7659564/pexels-photo-7659564.jpeg?auto=compress&cs=tinysrgb&w=800"
                 alt="NeuraSpine Physiotherapy Clinic"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-[420px] object-cover"
               />
             </motion.div>

@@ -8,12 +8,12 @@ const services = [
 ];
 
 const quickLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Why Choose Us', href: '#why-us' },
-  { label: 'Testimonials', href: '#testimonials' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Physiotherapy Services', href: '/services' },
+  { label: 'About NeuraSpine', href: '/about' },
+  { label: 'Why Choose Us', href: '/why-us' },
+  { label: 'Book Appointment', href: '/book' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 const socials = [
@@ -24,7 +24,14 @@ const socials = [
 ];
 
 export default function Footer() {
-  const scrollTo = (href: string) => {
+  const handleLinkClick = (href: string, e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (href.startsWith('/')) {
+      window.history.pushState({}, '', href);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const el = document.getElementById(href.slice(1));
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
@@ -72,7 +79,7 @@ export default function Footer() {
                 <li key={l.label}>
                   <a
                     href={l.href}
-                    onClick={e => { e.preventDefault(); scrollTo(l.href); }}
+                    onClick={e => handleLinkClick(l.href, e)}
                     className="font-inter text-white/50 text-sm hover:text-purple transition-colors duration-300"
                   >
                     {l.label}
