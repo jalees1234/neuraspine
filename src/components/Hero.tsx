@@ -148,9 +148,9 @@ export default function Hero() {
 
             {/* Heading */}
             <motion.h1 variants={item} className="font-poppins font-bold text-3xl sm:text-4xl lg:text-5xl leading-[1.1] text-charcoal mb-3">
-              Physiotherapy Clinic in Lahore for<br></br>{' '}
+              Evidence-Based Treatment For<br></br>{' '}
               <span className="relative">
-                <span className="text-purple">Back Pain, Sciatica, Sports Injuries & More.</span>
+                <span className="text-purple">Spine & Movement<br></br>Disorders.</span>
               </span>
             </motion.h1>
 

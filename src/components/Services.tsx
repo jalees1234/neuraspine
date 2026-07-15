@@ -78,7 +78,7 @@ export default function Services({ showPageButton = true }: { showPageButton?: b
             What We Treat
           </span>
           <h2 className="font-poppins font-extrabold text-4xl sm:text-5xl text-charcoal mb-4">
-            Advanced Physiotherapy{' '}
+           Physiotherapy{' '}
             <span className="text-purple">Services in Lahore</span>
           </h2>
           <p className="font-inter text-brand-muted text-lg max-w-2xl mx-auto">
