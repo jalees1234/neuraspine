@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://neuraspinephysio.com/sitemap.xml
+Sitemap: https://neuraspine.com/sitemap.xml
