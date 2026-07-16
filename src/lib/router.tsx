@@ -44,11 +44,26 @@ export function Router({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
+  // Scroll to top whenever the path changes
+  useEffect(() => {
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    });
+  }, [location.path]);
+
   const navigate = useCallback((to: string) => {
     const [path, search = ''] = to.split('?');
     window.history.pushState(null, '', search ? `${path}?${search}` : path);
     setLocation({ path, search: search ? `?${search}` : '' });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    // Scroll to top on navigation with multiple methods for better browser compatibility
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    });
   }, []);
 
   return (
