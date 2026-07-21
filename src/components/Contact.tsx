@@ -136,7 +136,7 @@ export default function Contact() {
                   <div>
                     <div className="font-poppins font-semibold text-white text-sm mb-1">Clinic Address</div>
                     <div className="font-inter text-white/60 text-sm leading-relaxed">
-                      57 Sector L,<br />DHA Phase 6, Lahore,<br />Pakistan
+                      Plaza 57, 3rd Floor, Commercial Sector L <br></br> DHA Phase 6, Lahore, Pakistan
                     </div>
                   </div>
                 </motion.div>
@@ -194,8 +194,7 @@ export default function Contact() {
                 style={{ height: '200px' }}
               >
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3403.6!2d74.3801!3d31.4758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sDHA+Phase+6+Lahore!5e0!3m2!1sen!2spk!4v1"
-                  width="100%"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3402.5987079273173!2d74.46620807463358!3d31.480223349126174!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391909b81691db85%3A0x2d55b9c40a042d21!2sNeuraSpine%20Physiotherapy%20and%20Wellness!5e0!3m2!1sen!2sus!4v1784651895465!5m2!1sen!2sus"                  width="100%"
                   height="200"
                   style={{ border: 0 }}
                   allowFullScreen
