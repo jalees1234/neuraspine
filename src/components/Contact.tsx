@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Send, CheckCircle2 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { collection, addDoc } from 'firebase/firestore';
+import { db } from '../lib/firebase';
 import { notifySupabaseEvent } from '../lib/notify';
 
 const treatments = [
@@ -49,17 +50,18 @@ export default function Contact() {
     setLoading(true);
     setError(null);
 
-    const { data, error: insertError } = await supabase.from('messages').insert({
-      name: form.name,
-      email: form.email,
-      phone: form.phone || null,
-      treatment: form.treatment || null,
-      message: form.message,
-    });
-
-    if (insertError) {
-      console.error('Supabase messages insert failed', insertError, { form });
-      setError(`Unable to send your message right now. Please try again later. (${insertError.message})`);
+    try {
+      await addDoc(collection(db, 'messages'), {
+        name: form.name,
+        email: form.email,
+        phone: form.phone || null,
+        treatment: form.treatment || null,
+        message: form.message,
+        created_at: new Date().toISOString(),
+      });
+    } catch (insertError) {
+      console.error('Firestore messages insert failed', insertError, { form });
+      setError('Unable to send your message right now. Please try again later.');
       setLoading(false);
       return;
     }

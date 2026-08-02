@@ -5,7 +5,8 @@ import {
   User, Phone, Mail, Calendar, Clock, FileText,
   ArrowLeft, CheckCircle2, AlertCircle, ChevronDown, Users
 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { collection, addDoc } from 'firebase/firestore';
+import { db } from '../lib/firebase';
 import { notifySupabaseEvent } from '../lib/notify';
 import SEO from '../components/SEO';
 
@@ -87,23 +88,20 @@ export default function BookAppointment() {
     setStatus('loading');
     setErrorMsg('');
 
-    const { data, error } = await supabase.from('bookings').insert({
-      full_name: form.fullName,
-      phone: form.phone,
-      email: form.email || null,
-      age: form.age ? parseInt(form.age, 10) : null,
-      gender: form.gender || null,
-      primary_concern: form.primaryConcern,
-      preferred_date: form.preferredDate || null,
-      time_slot: form.timeSlot || null,
-      problem_description: form.problemDescription || null,
-    });
+    try {
+      await addDoc(collection(db, 'bookings'), {
+        full_name: form.fullName,
+        phone: form.phone,
+        email: form.email || null,
+        age: form.age ? parseInt(form.age, 10) : null,
+        gender: form.gender || null,
+        primary_concern: form.primaryConcern,
+        preferred_date: form.preferredDate || null,
+        time_slot: form.timeSlot || null,
+        problem_description: form.problemDescription || null,
+        created_at: new Date().toISOString(),
+      });
 
-    if (error) {
-      console.error('Supabase booking insert failed', error, { form });
-      setStatus('error');
-      setErrorMsg(`Something went wrong. Please try again or call us directly. (${error.message})`);
-    } else {
       await notifySupabaseEvent({
         type: 'booking',
         payload: {
@@ -118,7 +116,12 @@ export default function BookAppointment() {
           problemDescription: form.problemDescription,
         },
       });
+
       setStatus('success');
+    } catch (error) {
+      console.error('Firestore booking insert failed', error, { form });
+      setStatus('error');
+      setErrorMsg('Something went wrong. Please try again or call us directly.');
     }
   };
 
