@@ -1,5 +1,6 @@
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const FROM_EMAIL = process.env.FROM_EMAIL || 'no-reply@neuraspine.com';
+const FROM_NAME = process.env.FROM_NAME || 'NeuraSpine';
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
 
 export default async function handler(req: any, res: any) {
@@ -32,7 +33,11 @@ export default async function handler(req: any, res: any) {
   const type = String((body as any).type || '');
   const payload = (body as any).payload || body;
 
-  const subject = type === 'booking' ? 'New NeuraSpine Booking Request' : 'New NeuraSpine Contact Message';
+  // Make subject unique per booking so Gmail does not thread messages together
+  const baseSubject = type === 'booking' ? 'New NeuraSpine Booking Request' : 'New NeuraSpine Contact Message';
+  const who = (payload.fullName || payload.name || '').toString().trim();
+  const time = new Date().toISOString();
+  const subject = who ? `${baseSubject} — ${who} — ${time}` : `${baseSubject} — ${time}`;
   const details = type === 'booking'
     ? `
       <p><strong>Full Name:</strong> ${payload.fullName || 'N/A'}</p>
@@ -62,6 +67,8 @@ export default async function handler(req: any, res: any) {
   `;
 
   try {
+    const displayFrom = `${FROM_NAME} <${FROM_EMAIL}>`;
+
     const resendResponse = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -69,7 +76,7 @@ export default async function handler(req: any, res: any) {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: FROM_EMAIL,
+        from: displayFrom,
         to: ADMIN_EMAIL,
         subject,
         html,
