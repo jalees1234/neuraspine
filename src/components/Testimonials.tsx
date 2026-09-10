@@ -1,47 +1,47 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
-import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import { Star, ChevronLeft, ChevronRight, Quote, ExternalLink } from 'lucide-react';
 
 const testimonials = [
   {
-    name: 'Sana Mirza',
-    location: 'DHA Phase 6, Lahore',
-    condition: 'Frozen Shoulder',
+    name: 'Faiza Wahid',
+    location: 'Google review',
+    condition: 'Physiotherapy',
     rating: 5,
-    text: "After 8 months of unbearable shoulder pain, I found NeuraSpine. Within 6 weeks of treatment, I regained full range of motion. The team is incredibly professional and caring. Highly recommend to anyone suffering from shoulder issues.",
-    avatar: 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=150',
+    text: "Honestly, one of the best physiotherapy experience I had so far. Dr. Muniba did not just treat my painful area but she actually finds out what’s causing the problem. She explained everything and gave her proper time. I could feel the difference after just few sessions. Definitely someone I would trust and recommend to my family and friends.",
+    googleLink: 'https://share.google/keMABf3CcHSX2GOY5',
   },
   {
-    name: 'Ahmed Raza',
-    location: 'Gulberg, Lahore',
-    condition: 'Back Pain',
+    name: 'Zahoor Akbar',
+    location: 'Google review',
+    condition: 'Disc Herniation',
     rating: 5,
-    text: "I had chronic lower back pain for years and had almost given up. NeuraSpine's evidence-based approach changed everything. The physiotherapists here truly understand the science of pain. I'm now living pain-free for the first time in years.",
-    avatar: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=150',
+    text: "I highly recommend Dr. Haseeb for physiotherapy treatment. I underwent therapy for a disc herniation, and his expertise, professionalism, and personalized approach made a significant difference in my recovery. He carefully explained each step of the treatment and provided effective exercises that helped reduce my pain and improve my mobility. Thanks to his dedication and support, I have seen remarkable progress and feel much better. Thank you, Dr. Haseeb, for your outstanding care.",
+    googleLink: 'https://share.google/GATZG27lwy8UU1EDL',
   },
   {
-    name: 'Fatima Khan',
-    location: 'Model Town, Lahore',
-    condition: 'Sports Injury',
+    name: 'Anza Saqib',
+    location: 'Google review',
+    condition: 'Sports Rehabilitation',
     rating: 5,
-    text: "As a professional athlete, I needed fast and effective rehabilitation after my ACL tear. NeuraSpine got me back on the field in record time with their sport-specific protocols. The facility is world-class and the staff is exceptional.",
-    avatar: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=150',
+    text: "Dr Haseeb and the whole team at Neuraspine are thorough professionals. I have been an athlete and am into weight training so have had painful spasms over the years and some injuries, I have always found the rehabilitative care at Neuraspine exemplary! I would definitely recommend it.",
+    googleLink: 'https://share.google/3oOljhAhS3EDYh9Dd',
   },
   {
-    name: 'Tariq Mahmood',
-    location: 'Johar Town, Lahore',
-    condition: 'Stroke Rehabilitation',
+    name: 'Aiza yy',
+    location: 'Google review',
+    condition: 'Physiotherapy',
     rating: 5,
-    text: "My father had a stroke and we were devastated. NeuraSpine's neuro rehabilitation team gave us hope. After 3 months of intensive therapy, my father regained significant motor function. The dedication of the team is truly remarkable.",
-    avatar: 'https://images.pexels.com/photos/1516680/pexels-photo-1516680.jpeg?auto=compress&cs=tinysrgb&w=150',
+    text: "I recently visited NeuraSpine and i had an excellent experience at this physiotherapy clinic located in DHA Phase 6. The team is very skilled and professional. Dr. Muniba specifically is so good and friendly. She assessed the problem and create an individualised treatment plan. The environment was also very calming and clean. My overall experience is 10/10 ☺️",
+    googleLink: 'https://share.google/Jk0eqMOEAgi5uAqA3',
   },
   {
-    name: 'Ayesha Butt',
-    location: 'Defence, Lahore',
-    condition: 'Neck Pain',
+    name: 'Sheikh Usman',
+    location: 'Google review',
+    condition: 'Knee Replacement Rehabilitation',
     rating: 5,
-    text: "I was suffering from severe cervical spondylosis causing constant headaches and neck pain. The treatment at NeuraSpine was thorough and the results were phenomenal. The modern equipment and expert therapists make all the difference.",
-    avatar: 'https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=150',
+    text: "Very Skilled Clinic in town well equipped. Dr Haseeb is a well renowned physiotherapist He treats patients well according to their diseases. I had good experience with him. A very complex case of my mother Long stem Hinge TKR was managed well by him. Now She is is doing better. Has strong grip in his Field. Best Physiotherapist I have experienced so far. Highly Recommended.",
+    googleLink: 'https://share.google/w4YpBdFR6zB4IZlVo',
   },
 ];
 
@@ -129,11 +129,9 @@ export default function Testimonials() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center mb-6">
-                  <img
-                    src={t.avatar}
-                    alt={t.name}
-                    className="w-16 h-16 rounded-2xl object-cover flex-shrink-0 ring-4 ring-purple/10"
-                  />
+                  <div className="w-16 h-16 rounded-2xl bg-purple/10 flex items-center justify-center flex-shrink-0 ring-4 ring-purple/10 font-poppins font-bold text-purple text-xl">
+                    {t.name.charAt(0)}
+                  </div>
                   <div>
                     <div className="font-poppins font-bold text-lg text-charcoal">{t.name}</div>
                     <div className="font-inter text-brand-muted text-sm">{t.location}</div>
@@ -146,9 +144,20 @@ export default function Testimonials() {
                   </div>
                 </div>
 
-                <p className="font-inter text-brand-text text-base sm:text-lg leading-relaxed italic">
-                  "{t.text}"
-                </p>
+                <a
+                  href={t.googleLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block group"
+                  aria-label={`Read ${t.name}'s original Google review`}
+                >
+                  <p className="font-inter text-brand-text text-base sm:text-lg leading-relaxed italic group-hover:text-purple transition-colors">
+                    "{t.text}"
+                  </p>
+                  <span className="inline-flex items-center gap-1.5 mt-4 font-inter text-sm font-semibold text-purple">
+                    Read original review on Google <ExternalLink size={14} />
+                  </span>
+                </a>
               </motion.div>
             </AnimatePresence>
 
@@ -194,7 +203,11 @@ export default function Testimonials() {
         {/* Mini testimonial grid below */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12">
           {testimonials.slice(0, 3).map((t, i) => (
-            <motion.div
+            <motion.a
+              href={t.googleLink}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Read ${t.name}'s original Google review`}
               key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -205,10 +218,12 @@ export default function Testimonials() {
               <Stars count={5} />
               <p className="font-inter text-brand-muted text-sm mt-3 leading-relaxed line-clamp-3">"{t.text}"</p>
               <div className="flex items-center gap-2 mt-3">
-                <img src={t.avatar} alt={t.name} className="w-8 h-8 rounded-full object-cover" />
+                <div className="w-8 h-8 rounded-full bg-purple/10 flex items-center justify-center font-poppins font-bold text-purple text-xs">
+                  {t.name.charAt(0)}
+                </div>
                 <span className="font-poppins font-semibold text-charcoal text-xs">{t.name}</span>
               </div>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
       </div>
