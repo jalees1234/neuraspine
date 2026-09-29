@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { CheckCircle2, Target, Eye } from 'lucide-react';
 import { useNavigate } from '../lib/router';
+import ImageGallery, { aboutImages } from './ImageGallery';
 
 const features = [
   'Fully certified and licensed physiotherapists',
@@ -29,15 +30,11 @@ export default function About() {
             transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="relative"
           >
-            <div className="relative rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(89,46,140,0.15)]">
-              <img
-                src="https://images.pexels.com/photos/7659564/pexels-photo-7659564.jpeg?auto=compress&cs=tinysrgb&w=800"
-                alt="NeuraSpine Physiotherapy Clinic"
-                className="w-full h-[500px] object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent" />
-            </div>
+            <ImageGallery
+              images={aboutImages}
+              alt="NeuraSpine Physiotherapy Clinic"
+              className="h-[500px] rounded-3xl shadow-[0_20px_60px_rgba(89,46,140,0.15)]"
+            />
 
             {/* Floating badge */}
             <motion.div

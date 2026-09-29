@@ -6,7 +6,7 @@ import { useIsTouchDevice } from '../lib/useIsTouchDevice';
 
 const counters = [
   { end: 5000, suffix: '+', label: 'Patients Treated' },
-  { end: 5, suffix: '+', label: 'Years Experience' },
+  { end: 8, suffix: '+', label: 'Years Experience' },
   { end: 98, suffix: '%', label: 'Patient Satisfaction' },
   { end: 100, suffix: '%', label: 'Evidence-Based' },
 ];

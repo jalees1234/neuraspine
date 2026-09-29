@@ -8,7 +8,7 @@ const reasons = [
     icon: Brain,
     title: 'Experienced Physiotherapists',
     description: 'Our team holds advanced clinical degrees and brings decades of combined expertise across neuro, orthopaedic, and sports rehabilitation.',
-    stat: '5+ Years',
+    stat: '8+ Years',
     statLabel: 'Combined Experience',
   },
   {
@@ -22,7 +22,7 @@ const reasons = [
     icon: ClipboardList,
     title: 'Personalized Recovery Plans',
     description: 'No two patients are alike. Every treatment plan is individually designed following a thorough clinical assessment of your unique condition.',
-    stat: '1000+',
+    stat: '5000+',
     statLabel: 'Plans Created',
   },
   {

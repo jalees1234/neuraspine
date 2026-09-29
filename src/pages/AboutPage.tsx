@@ -3,6 +3,7 @@ import Footer from '../components/Footer';
 import WhatsAppButton from '../components/WhatsAppButton';
 import ScrollProgress from '../components/ScrollProgress';
 import SEO from '../components/SEO';
+import ImageGallery, { aboutImages } from '../components/ImageGallery';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Target, Eye } from 'lucide-react';
 
@@ -33,14 +34,12 @@ export default function AboutPage() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
-              className="rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(89,46,140,0.15)]"
+              className="rounded-3xl shadow-[0_20px_60px_rgba(89,46,140,0.15)]"
             >
-              <img
-                src="https://images.pexels.com/photos/7659564/pexels-photo-7659564.jpeg?auto=compress&cs=tinysrgb&w=800"
+              <ImageGallery
+                images={aboutImages}
                 alt="NeuraSpine Physiotherapy Clinic"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-[420px] object-cover"
+                className="h-[420px]"
               />
             </motion.div>
             <motion.div

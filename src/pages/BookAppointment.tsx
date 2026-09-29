@@ -9,6 +9,7 @@ import { collection, addDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { notifySupabaseEvent } from '../lib/notify';
 import SEO from '../components/SEO';
+import Navbar from '../components/Navbar';
 
 const concerns = [
   'General Consultation',
@@ -132,7 +133,8 @@ export default function BookAppointment() {
 
   if (status === 'success') {
     return (
-      <div className="min-h-screen bg-brand-bg flex items-center justify-center px-4">
+      <div className="min-h-screen bg-brand-bg flex items-center justify-center px-4 pt-20">
+        <Navbar />
         <motion.div
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -202,6 +204,7 @@ export default function BookAppointment() {
 
   return (
     <div className="min-h-screen bg-brand-bg">
+      <Navbar />
       <SEO
         title="Book a Physiotherapy Consultation"
         description="Book a physiotherapy consultation at NeuraSpine in Lahore for back pain, sciatica, neck pain, sports injuries, stroke rehab and more."
@@ -209,36 +212,38 @@ export default function BookAppointment() {
         path="/book"
       />
       {/* Header */}
-      <div className="bg-charcoal relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-purple/10 blur-3xl -translate-y-1/2 translate-x-1/2" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-purple/8 blur-3xl translate-y-1/2 -translate-x-1/2" />
-        </div>
+      <div className="bg-brand-bg pt-20">
+        <div className="bg-charcoal relative overflow-hidden">
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-purple/10 blur-3xl -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-purple/8 blur-3xl translate-y-1/2 -translate-x-1/2" />
+          </div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
-          <motion.button
-            onClick={() => navigate('/')}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4 }}
-            className="flex items-center gap-2 text-white/60 hover:text-white font-inter text-sm transition-colors duration-300 mb-8"
-          >
-            <ArrowLeft size={16} />
-            Back to Home
-          </motion.button>
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+            <motion.button
+              onClick={() => navigate('/')}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4 }}
+              className="flex items-center gap-2 text-white/60 hover:text-white font-inter text-sm transition-colors duration-300 mb-8"
+            >
+              <ArrowLeft size={16} />
+              Back to Home
+            </motion.button>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <h1 className="font-poppins font-extrabold text-3xl sm:text-4xl text-white mb-2">
-              Schedule a Consultation
-            </h1>
-            <p className="font-inter text-white/60 text-base">
-              Fill in your details below to book your session instantly.
-            </p>
-          </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              <h1 className="font-poppins font-extrabold text-3xl sm:text-4xl text-white mb-2">
+                Schedule a Consultation
+              </h1>
+              <p className="font-inter text-white/60 text-base">
+                Fill in your details below to book your session instantly.
+              </p>
+            </motion.div>
+          </div>
         </div>
       </div>
 
